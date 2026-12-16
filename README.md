@@ -76,7 +76,7 @@ and a withdrawal of `1950.5`) → **Build payroll transaction** → **Receipts**
 
 ```bash
 npm test                          # 48 unit + integration tests
-node scripts/verify.mjs           # 23 end-to-end checks against a live server
+node scripts/verify.mjs           # 23 end-to-end checks on its own temporary desk
 ```
 
 `scripts/verify.mjs` writes `evidence/verification.json` with the run id, the

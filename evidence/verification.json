@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T00:24:02.649Z",
+  "at": "2026-12-16T00:29:09.328Z",
   "node": "v22.20.0",
   "anomapay": {
     "sdk": "@anomaorg/anoma-app-sdk",
@@ -51,7 +51,7 @@
     "batches": [
       {
         "size": 8,
-        "digest": "488a888b83381507be6cfad90f2cac40afef16cdb6f2f55a3c0a8180524016fb",
+        "digest": "703ee68fb12ed3c2f76e0a2b0ac9475c84b56e3c91420ab3c33c941ed8e6cb73",
         "resources": {
           "resources": 10,
           "consumed": 1,
@@ -63,7 +63,7 @@
       },
       {
         "size": 8,
-        "digest": "f99a371bc535ee324e9fb9c246a2a0c7acd957e8b9bf25fe6e929535ecd76842",
+        "digest": "20609427bb2391189d1839a9110c62fa7d46150ede2299e3f80f04c1c295c2c7",
         "resources": {
           "resources": 10,
           "consumed": 1,
@@ -75,7 +75,7 @@
       },
       {
         "size": 6,
-        "digest": "e0b202fb0bfed5b402af64438a7c26e79c805ff9aa3f514083371fb87201ef67",
+        "digest": "45ab86afe859a9e6cad35d10f6dd8a6ff57089de506de707e1af87c3bec2bb13",
         "resources": {
           "resources": 8,
           "consumed": 1,
@@ -86,7 +86,7 @@
         }
       }
     ],
-    "runCommitment": "2190a9a2d695696bab7da1dff9510fb2b30ab630c2bc377175b7d6f25e89bc07"
+    "runCommitment": "12b3c04cec032a915d25c8e6d259f1b46c64925188489a753165c91e5381047b"
   },
   "sampleReceiptDigest": "rcpt-0002",
   "checks": [

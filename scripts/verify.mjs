@@ -3,10 +3,20 @@
 // drive every API the UI uses, and assert the things a payroll operator would
 // notice if they broke. Writes evidence/verification.json.
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { startServer } from "../src/server.mjs";
-import { decodeDisclosure } from "../src/lib/receipts.mjs";
+
+// Its own desk, every time: the check must not depend on (or spend) the demo
+// balance the screenshots were taken from.
+const workdir = await mkdtemp(join(tmpdir(), "payslip-verify-"));
+process.env.PAYSLIP_STATE = join(workdir, "payslip.json");
+
+const { startServer } = await import("../src/server.mjs");
+const { buildDemoState } = await import("../src/lib/demo.mjs");
+const { saveState } = await import("../src/lib/store.mjs");
+const { decodeDisclosure } = await import("../src/lib/receipts.mjs");
 
 const EVIDENCE = fileURLToPath(new URL("../evidence/", import.meta.url));
 const checks = [];
@@ -19,6 +29,7 @@ function check(name, condition, detail) {
 async function main() {
   const started = await startServer({ port: 0 });
   check("server booted", started.adapter.mode === "sdk", `mode=${started.adapter.mode}`);
+  await saveState(buildDemoState(started.adapter));
 
   const call = async (path, options = {}) => {
     const response = await fetch(`${started.url}${path}`, {
