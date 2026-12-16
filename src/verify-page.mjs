@@ -64,10 +64,11 @@ function page(body) {
 <title>Payslip — receipt check</title>
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 0;
          background: #0b0f14; color: #e8eef5;
          font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .card { width: min(560px, 92vw); background: #111821; border: 1px solid #1f2a37;
+  .card { width: min(560px, calc(100% - 32px)); background: #111821; border: 1px solid #1f2a37;
           border-radius: 16px; padding: 28px 28px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
   .card.good { border-color: #1f6f4a; }
   .card.bad { border-color: #7a2230; }
