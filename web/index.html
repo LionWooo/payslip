@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payslip — private payroll on AnomaPay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8h-4' stroke='%235eead4' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">P</span>
+    <div>
+      <strong>Payslip</strong>
+      <span class="tagline">Private payroll on AnomaPay</span>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill" id="chainPill">BNB Smart Chain</span>
+    <span class="pill" id="modePill">SDK</span>
+    <span class="pill" id="balancePill">—</span>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Flow">
+  <button class="step" data-view="roster" aria-current="step"><span>1</span>Roster</button>
+  <button class="step" data-view="plan"><span>2</span>Plan &amp; leak check</button>
+  <button class="step" data-view="run"><span>3</span>Run</button>
+  <button class="step" data-view="receipts"><span>4</span>Receipts</button>
+</nav>
+
+<main>
+  <section id="view-roster" class="view">
+    <div class="panel-grid">
+      <article class="card">
+        <header class="card-head">
+          <h2>Who gets paid</h2>
+          <p>Paste the sheet you already keep. Pay addresses are checked against the AnomaPay decoder before anything is signed.</p>
+        </header>
+        <div class="toolbar">
+          <button id="loadSample" class="ghost">Load sample roster</button>
+          <button id="pasteToggle" class="ghost">Paste CSV</button>
+          <span class="spacer"></span>
+          <span id="rosterTotal" class="total">—</span>
+        </div>
+        <div id="pasteBox" class="hidden">
+          <textarea id="csvInput" rows="7" spellcheck="false" placeholder="ref,name,pay_address,amount,note"></textarea>
+          <div class="row-actions">
+            <button id="importCsv" class="primary">Validate &amp; save</button>
+            <span id="csvStatus" class="muted"></span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="rosterTable">
+            <thead><tr><th>Ref</th><th>Payee</th><th>Pay address</th><th class="num">Amount</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="card note">
+        <h3>Why a pay address, not a wallet address</h3>
+        <p>An AnomaPay pay address is a set of public keys, not an EVM account. A shielded transfer pays those keys; nothing on chain links the payment to a wallet the payee has to reveal.</p>
+        <h3>The decimals trap</h3>
+        <p>On BNB Chain, bridged USDC and USDT use <strong>18</strong> decimals, not 6. Payslip reads the token registry and refuses an amount that carries more precision than the token has.</p>
+        <h3>What the chain still sees</h3>
+        <ul>
+          <li>when you deposit and from which wallet</li>
+          <li>when you withdraw and to which wallet</li>
+          <li>that a transaction happened, and how many resources it carried</li>
+        </ul>
+        <p>The next step prices those three facts before you pay.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-plan" class="view hidden">
+    <div class="panel-grid">
+      <article class="card">
+        <header class="card-head">
+          <h2>Shape of the run</h2>
+          <p>A batch is one public event with one resource per person. Choose how much of your team to put in the same event.</p>
+        </header>
+        <div id="shapeCards" class="shapes"></div>
+
+        <div class="field-row">
+          <label>Custom chunk size
+            <input id="batchSize" type="number" min="1" max="200" value="8">
+          </label>
+          <label>Period
+            <input id="period" type="text" value="">
+          </label>
+        </div>
+
+        <h3 class="section-title">Edges you are about to publish</h3>
+        <div class="field-row">
+          <label>Deposit amount (optional)
+            <input id="depositAmount" type="text" placeholder="e.g. 24000">
+          </label>
+          <label>Deposited how many minutes ago
+            <input id="depositMinutes" type="number" min="0" value="30">
+          </label>
+        </div>
+        <div class="field-row">
+          <label>Withdrawal you plan afterwards (optional)
+            <input id="withdrawAmount" type="text" placeholder="e.g. 1950.5">
+          </label>
+        </div>
+
+        <div id="leaks" class="leaks"></div>
+      </article>
+
+      <aside class="card">
+        <h3>Run summary</h3>
+        <ul id="planSummary" class="summary"></ul>
+        <button id="runButton" class="primary wide">Build payroll transaction</button>
+        <p class="muted small">This builds and signs the AnomaPay payload. Submission to the proving backend needs a funded AnomaPay account and is off in this demo.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-run" class="view hidden">
+    <article class="card">
+      <header class="card-head">
+        <h2 id="runTitle">No run yet</h2>
+        <p id="runSubtitle">Build a run from the plan step.</p>
+      </header>
+      <div id="runBody" class="run-body"></div>
+    </article>
+  </section>
+
+  <section id="view-receipts" class="view hidden">
+    <div class="panel-grid">
+      <article class="card">
+        <header class="card-head">
+          <h2>Receipts</h2>
+          <p>One per person. Each claim is signed separately, so a payee can prove the amount and the period without revealing anything else.</p>
+        </header>
+        <div id="receiptList" class="receipt-list"></div>
+      </article>
+      <aside class="card" id="receiptPanel">
+        <h3>Select a receipt</h3>
+        <p class="muted">Pick a receipt to choose what it discloses.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Payslip · BNB Chain Privacy Hackathon · AnomaPay track</span>
+  <span id="footMode"></span>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

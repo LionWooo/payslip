@@ -1,0 +1,43 @@
+{
+  "$comment": "Chain facts for AnomaPay on BNB Smart Chain. Contract addresses are copied from Anoma's published deployment catalogue (explorer.anoma.net/contracts, erc20_forwarder v2 / generic_call_forwarder v2 / protocol_adapter v2, production, read 2026-12-16). The SDK no longer ships a chain registry, so an app has to bring its own; keep this file the single source of truth. transferLogicVerifyingKey is resolved at runtime from the SDK's published LEGACY_TRANSFER_LOGIC_REF and can be overridden with ANOMAPAY_TRANSFER_LOGIC_KEY when Anoma publishes a new transfer logic — see docs/ANOMAPAY-INTEGRATION.md.",
+  "chains": {
+    "bsc": {
+      "network": "bsc",
+      "name": "BNB Smart Chain",
+      "chainId": 56,
+      "testnet": false,
+      "explorerUrl": "https://bscscan.com",
+      "protocolAdapterAddress": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "forwarderAddress": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+      "genericCallForwarderAddress": "0xd6809e7FEE86A353986ddDa268D081559B722Bcc",
+      "permit2Address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "percentageFee": 0,
+      "baseFee": 0,
+      "resourceFee": 0,
+      "tokens": [
+        {
+          "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "symbol": "USDC",
+          "name": "Binance-Peg USD Coin",
+          "decimals": 18,
+          "network": "bsc",
+          "feeEnabled": true
+        },
+        {
+          "address": "0x55d398326f99059fF775485246999027B3197955",
+          "symbol": "USDT",
+          "name": "Binance-Peg BSC-USD",
+          "decimals": 18,
+          "network": "bsc",
+          "feeEnabled": true
+        }
+      ],
+      "provenance": {
+        "contracts": "https://explorer.anoma.net/contracts",
+        "docs": "https://docs.anoma.net/transfers",
+        "decimals": "BNB Smart Chain bridged USDC/USDT use 18 decimals, not 6",
+        "checkedAt": "2026-12-16"
+      }
+    }
+  }
+}
